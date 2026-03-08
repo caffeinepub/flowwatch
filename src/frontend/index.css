@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────── Fonts ───────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* ── Warm Ivory / Sage Green / Terracotta palette ── */
+    --background: 0.975 0.008 85;
+    --foreground: 0.22 0.025 60;
+
+    --card: 0.99 0.004 80;
+    --card-foreground: 0.22 0.025 60;
+
+    --popover: 0.99 0.004 80;
+    --popover-foreground: 0.22 0.025 60;
+
+    /* Sage green primary */
+    --primary: 0.48 0.09 165;
+    --primary-foreground: 0.99 0.004 80;
+
+    --secondary: 0.94 0.02 85;
+    --secondary-foreground: 0.32 0.04 80;
+
+    --muted: 0.94 0.012 80;
+    --muted-foreground: 0.52 0.025 75;
+
+    /* Terracotta accent */
+    --accent: 0.62 0.12 45;
+    --accent-foreground: 0.99 0.004 80;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.018 80;
+    --input: 0.88 0.018 80;
+    --ring: 0.48 0.09 165;
+
+    --chart-1: 0.646 0.12 165;
+    --chart-2: 0.62 0.12 45;
+    --chart-3: 0.55 0.08 250;
+    --chart-4: 0.76 0.12 84;
+    --chart-5: 0.7 0.1 120;
+
+    --sidebar: 0.97 0.008 85;
+    --sidebar-foreground: 0.22 0.025 60;
+    --sidebar-primary: 0.48 0.09 165;
+    --sidebar-primary-foreground: 0.99 0.004 80;
+    --sidebar-accent: 0.94 0.02 85;
+    --sidebar-accent-foreground: 0.32 0.04 80;
+    --sidebar-border: 0.88 0.018 80;
+    --sidebar-ring: 0.48 0.09 165;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+/* ───────────── Breathing Animation ───────────── */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.65;
+  }
+}
+
+@keyframes breathe-inner {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.85;
+  }
+}
+
+@keyframes breathe-text {
+  0%, 40% { opacity: 1; }
+  50%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes breathe-text-out {
+  0%, 40% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+.breathe-outer {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.breathe-inner {
+  animation: breathe-inner 5s ease-in-out infinite;
+}
+
+.breathe-ring {
+  animation: pulse-ring 5s ease-out infinite;
+}
+
+.breathe-in-text {
+  animation: breathe-text 5s ease-in-out infinite;
+}
+
+.breathe-out-text {
+  animation: breathe-text-out 5s ease-in-out infinite;
+}
+
+/* ───────────── Session Progress Bar ───────────── */
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-slide-in {
+  animation: fade-slide-in 0.35s ease-out forwards;
+}
+
+/* ───────────── Video Card Hover ───────────── */
+.video-card {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px oklch(0.22 0.025 60 / 0.1);
+}
+
+/* ───────────── Scrollbar ───────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
